@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貓咪妹妹工作復盤室</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFBF7',
+                        paper: '#F7F4EB',
+                        warmgray: '#EFECE6',
+                        morandi: {
+                            green: '#8EA89D',
+                            blue: '#8A9EA7',
+                            pink: '#D4A5A5',
+                            yellow: '#E3C588',
+                            brown: '#8C7A6B',
+                            dark: '#4A4543'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif]
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #4A4543;
+            background-image: radial-gradient(#EFECE6 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(140, 122, 107, 0.08);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+
+    <!-- Header / Nav -->
+    <header class="bg-paper/85 backdrop-blur border-b border-warmgray sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-morandi-green/20 flex items-center justify-center text-xl">
+                    🐱
+                </div>
+                <div>
+                    <h1 class="font-bold text-base md:text-lg text-morandi-dark tracking-tight">貓咪妹妹工作復盤室</h1>
+                    <p class="text-xs text-morandi-brown">今天很忙 ≠ 今天有推進</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <nav class="hidden md:flex space-x-1">
+                <button onclick="switchTab('home')" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors bg-morandi-brown text-cream" data-tab="home">首頁</button>
+                <button onclick="switchTab('daily')" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors text-morandi-dark hover:bg-warmgray" data-tab="daily">每日復盤</button>
+                <button onclick="switchTab('weekly')" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors text-morandi-dark hover:bg-warmgray" data-tab="weekly">每週復盤</button>
+                <button onclick="switchTab('monthly')" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors text-morandi-dark hover:bg-warmgray" data-tab="monthly">每月復盤</button>
+                <button onclick="switchTab('projects')" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors text-morandi-dark hover:bg-warmgray" data-tab="projects">專案總覽</button>
+            </nav>
+
+            <div class="flex items-center space-x-2">
+                <button onclick="openTaskModal()" class="bg-morandi-green text-cream px-3 md:px-4 py-2 rounded-xl text-sm font-medium hover:opacity-95 transition-opacity shadow-sm flex items-center space-x-1">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>新增工作</span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Nav -->
+        <div class="md:hidden flex overflow-x-auto px-4 py-2 border-t border-warmgray bg-paper space-x-2">
+            <button onclick="switchTab('home')" class="tab-btn-m px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-morandi-brown text-cream" data-tab="home">首頁</button>
+            <button onclick="switchTab('daily')" class="tab-btn-m px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-morandi-dark bg-warmgray/50" data-tab="daily">每日</button>
+            <button onclick="switchTab('weekly')" class="tab-btn-m px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-morandi-dark bg-warmgray/50" data-tab="weekly">每週</button>
+            <button onclick="switchTab('monthly')" class="tab-btn-m px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-morandi-dark bg-warmgray/50" data-tab="monthly">每月</button>
+            <button onclick="switchTab('projects')" class="tab-btn-m px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-morandi-dark bg-warmgray/50" data-tab="projects">專案</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- TAB 1: HOME -->
+        <div id="tab-home" class="tab-content space-y-6">
+            <div class="bg-paper rounded-2xl p-6 card-shadow border border-warmgray relative overflow-hidden">
+                <div class="absolute -right-6 -bottom-6 text-8xl opacity-10">🐾</div>
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-morandi-yellow/20 text-morandi-brown text-xs font-semibold mb-2">🌊 海洋永續 從日常開始</span>
+                        <h2 class="text-2xl font-bold text-morandi-dark">哈囉，Candy！今天也要守護海洋、穩健推進唷～</h2>
+                        <p class="text-sm text-morandi-brown mt-1">「一目瞭然，效率 100 分！把專注力留給最有價值的事。」</p>
+                    </div>
+                    <div class="bg-cream px-4 py-3 rounded-xl border border-warmgray text-right w-full md:w-auto">
+                        <div class="text-xs text-morandi-brown">今日高價值時間比例</div>
+                        <div id="home-high-value-ratio" class="text-2xl font-bold text-morandi-green">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The ONE Thing Card -->
+            <div class="bg-gradient-to-r from-morandi-green/10 to-morandi-blue/10 rounded-2xl p-6 card-shadow border border-morandi-green/30">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-bold text-morandi-dark flex items-center space-x-2">
+                        <i data-lucide="target" class="w-5 h-5 text-morandi-green"></i>
+                        <span>今日最重要的一件事 (The ONE Thing)</span>
+                    </h3>
+                    <span class="text-xs text-morandi-brown bg-paper px-2.5 py-1 rounded-lg">核心聚焦</span>
+                </div>
+                <div id="one-thing-display" class="text-lg font-medium text-morandi-dark bg-paper/60 p-4 rounded-xl border border-warmgray">
+                    尚無設定，點擊下方新增今日最具推進力的關鍵任務！
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-paper p-4 rounded-2xl card-shadow border border-warmgray">
+                    <div class="text-xs text-morandi-brown">今日完成事項</div>
+                    <div id="stat-completed" class="text-2xl font-bold text-morandi-dark mt-1">0 / 0</div>
+                </div>
+                <div class="bg-paper p-4 rounded-2xl card-shadow border border-warmgray">
+                    <div class="text-xs text-morandi-brown">真正推進事項</div>
+                    <div id="stat-advance" class="text-2xl font-bold text-morandi-green mt-1">0</div>
+                </div>
+                <div class="bg-paper p-4 rounded-2xl card-shadow border border-warmgray">
+                    <div class="text-xs text-morandi-brown">必要維運事項</div>
+                    <div id="stat-maintain" class="text-2xl font-bold text-morandi-blue mt-1">0</div>
+                </div>
+                <div class="bg-paper p-4 rounded-2xl card-shadow border border-warmgray">
+                    <div class="text-xs text-morandi-brown">可授權 / AI 處理</div>
+                    <div id="stat-delegate" class="text-2xl font-bold text-morandi-yellow mt-1">0</div>
+                </div>
+            </div>
+
+            <!-- Quick Task List Preview -->
+            <div class="bg-paper rounded-2xl p-6 card-shadow border border-warmgray">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-morandi-dark flex items-center space-x-2">
+                        <i data-lucide="check-square" class="w-5 h-5 text-morandi-brown"></i>
+                        <span>今日待辦與工作清單</span>
+                    </h3>
+                    <button onclick="switchTab('daily')" class="text-xs text-morandi-brown hover:underline">查看完整每日復盤 &rarr;</button>
+                </div>
+                <div id="home-task-list" class="space-y-2"></div>
+            </div>
+        </div>
+
+        <!-- TAB 2: DAILY REVIEW -->
+        <div id="tab-daily" class="tab-content hidden space-y-6">
+            <div class="bg-paper rounded-2xl p-6 card-shadow border border-warmgray">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-morandi-dark">每日復盤 Daily Review</h2>
+                        <p class="text-xs text-morandi-brown mt-1">今天很忙，但到底有沒有真正推進？</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <input type="date" id="daily-date-picker" onchange="renderDaily()" class="bg-cream border border-warmgray rounded-xl px-3 py-2 text-sm text-morandi-dark">
+                        <button onclick="openTaskModal()" class="bg-morandi-green text-cream px-3 py-2 rounded-xl text-sm font-medium shadow-sm">+ 新增今日工作</button>
+                    </div>
+                </div>
+
+                <!-- Summary Bar -->
+                <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-6 bg-cream p-4 rounded-xl border border-warmgray">
+                    <div><span class="text-xs text-morandi-brown">總投入時間</span><div id="d-total-time" class="text-lg font-bold text-morandi-dark">0 小時</div></div>
+                    <div><span class="text-xs text-morandi-brown">真正推進</span><div id="d-count-advance" class="text-lg font-bold text-morandi-green">0</div></div>
+                    <div><span class="text-xs text-morandi-brown">必要維運</span><div id="d-count-maintain" class="text-lg font-bold text-morandi-blue">0</div></div>
+                    <div><span class="text-xs text-morandi-brown">可授權</span><div id="d-count-delegate" class="text-lg font-bold text-morandi-yellow">0</div></div>
+                    <div><span class="text-xs text-morandi-brown">AI可處理</span><div id="d-count-ai" class="text-lg font-bold text-purple-600">0</div></div>
+                    <div><span class="text-xs text-morandi-brown">不必要</span><div id="d-count-waste" class="text-lg font-bold text-rose-500">0</div></div>
+                </div>
+
+                <div class="space-y-3 mb-8" id="daily-task-container"></div>
+
+                <!-- Daily Reflection 5 Questions -->
+                <div class="border-t border-warmgray pt-6 mt-6 space-y-4">
+                    <h3 class="font-bold text-morandi-dark">🐾 貓咪妹妹每日反思五問</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-cream p-4 rounded-xl border border-warmgray">
+                            <label class="text-xs font-bold text-morandi-brown block mb-1">1. 今天真正推進的三件事情是什麼？</label>
+                            <textarea id="ref-q1" class="w-full bg-paper border border-warmgray rounded-lg p-2 text-sm text-morandi-dark h-20" placeholder="寫下實質往前的事項..."></textarea>
+                        </div>
+                        <div class="bg-cream p-4 rounded-xl border border-warmgray">
+                            <label class="text-xs font-bold text-morandi-brown block mb-1">2. 今天哪些事情其實不需要我親自做？</label>
+                            <textarea id="ref-q2" class="w-full bg-paper border border-warmgray rounded-lg p-2 text-sm text-morandi-dark h-20" placeholder="可授權或AI處理的事項..."></textarea>
+                        </div>
+                        <div class="bg-cream p-4 rounded-xl border border-warmgray">
+                            <label class="text-xs font-bold text-morandi-brown block mb-1">3. 今天哪件事情最浪費時間？</label>
+                            <textarea id="ref-q3" class="w-full bg-paper border border-warmgray rounded-lg p-2 text-sm text-morandi-dark h-20" placeholder="低價值或不必要的工作..."></textarea>
+                        </div>
+                        <div class="bg-cream p-4 rounded-xl border border-warmgray">
+                            <label class="text-xs font-bold text-morandi-brown block mb-1">4. 如果今天只能保留三件工作，我會留下什麼？</label>
+                            <textarea id="ref-q4" class="w-full bg-paper border border-warmgray rounded-lg p-2 text-sm text-morandi-dark h-20" placeholder="核心戰略任務..."></textarea>
+                        </div>
+                    </div>
+                    <div class="bg-cream p-4 rounded-xl border border-warmgray">
+                        <label class="text-xs font-bold text-morandi-brown block mb-1">5. 明天最重要的一件事情是什麼？</label>
+                        <input type="text" id="ref-q5" class="w-full bg-paper border border-warmgray rounded-lg p-2 text-sm text-morandi-dark" placeholder="明天的 THE ONE THING...">
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="saveDailyReflection()" class="bg-morandi-green text-cream px-5 py-2 rounded-xl text-sm font-medium shadow-sm hover:opacity-95">儲存今日反思</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: WEEKLY REVIEW -->
+        <div id="tab-weekly" class="tab-content hidden space-y-6">
+            <div class="bg-paper rounded-2xl p-6 card-shadow border border-warmgray">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-morandi-dark">每週專案復盤 Weekly Review</h2>
+                        <p class="text-xs text-morandi-brown mt-1">以專案為單位盤點健康度與時間去向</p>
+                    </div>
+                </div>
+
+                <h3 class="font-bold text-morandi-dark mb-3">專案健康度總覽 (紅黃綠燈)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8" id="weekly-projects-health"></div>
+
+                <div class="bg-cream p-5 rounded-2xl border border-warmgray mb-8">
+                    <h3 class="font-bold text-morandi-dark mb-3">Candy 本週時間去了哪裡？</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center" id="weekly-time-breakdown"></div>
+                </div>
+
+                <div class="bg-gradient-to-r from-morandi-yellow/10 to-morandi-pink/10 p-5 rounded-2xl border border-morandi-yellow/40 space-y-3">
+                    <h3 class="font-bold text-morandi-dark flex items-center space-x-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-morandi-brown"></i>
+                        <span>貓咪妹妹本週智慧診斷與建議</span>
+                    </h3>
+                    <ul class="text-sm space-y-2 text-morandi-dark" id="weekly-ai-insights"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: MONTHLY REVIEW -->
+        <div id="tab-monthly" class="tab-content hidden space-y-6">
+            <div class="bg-paper rounded-2xl p-6 card-shadow border border-warmgray space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-morandi-dark">每月復盤 Portfolio Review</h2>
+                    <p class="text-xs text-morandi-brown mt-1">高階管理視角：成果、推進、價值與戰略決策</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-cream p-4 rounded-xl border border-warmgray"><span class="text-xs font-bold text-morandi-green">1. Results 成果</span><p class="text-xs text-morandi-brown mt-1">海委會印太海廢與海保署漁具 EPR 專案實質推進。</p></div>
+                    <div class="bg-cream p-4 rounded-xl border border-warmgray"><span class="text-xs font-bold text-morandi-blue">2. Progress 推進</span><p class="text-xs text-morandi-brown mt-1">各項跨國與國內輔導案皆按時程落地。</p></div>
+                    <div class="bg-cream p-4 rounded-xl border border-warmgray"><span class="text-xs font-bold text-morandi-yellow">3. Effort 投入</span><p class="text-xs text-morandi-brown mt-1">聚焦於政府標案與國際合作項目。</p></div>
+                    <div class="bg-cream p-4 rounded-xl border border-warmgray"><span class="text-xs font-bold text-morandi-pink">4. Value 價值</span><p class="text-xs text-morandi-brown mt-1">海洋永續與 ESG 政策規劃具高度戰略價值。</p></div>
+                    <div class="bg-cream p-4 rounded-xl border border-warmgray"><span class="text-xs font-bold text-rose-500">5. Waste 改善</span><p class="text-xs text-morandi-brown mt-1">減少非必要行政雜務。</p></div>
+                    <div class="bg-cream p-4 rounded-xl border border-warmgray"><span class="text-xs font-bold text-purple-600">6. Decision 決策</span><p class="text-xs text-morandi-brown mt-1">增加自動化工具應用。</p></div>
+                </div>
+
+                <div class="bg-cream p-5 rounded-2xl border border-warmgray">
+                    <h3 class="font-bold text-morandi-dark mb-4 flex items-center space-x-2">
+                        <i data-lucide="grid" class="w-5 h-5 text-morandi-brown"></i>
+                        <span>專案 Portfolio Matrix (價值 × 投入時間)</span>
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4 h-64">
+                        <div class="bg-paper p-4 rounded-xl border border-warmgray flex flex-col justify-between">
+                            <div><span class="text-xs font-bold text-morandi-green">高價值 × 低投入 (Quick Win)</span><div class="text-sm font-medium mt-1 text-morandi-dark">自動化範本、華南 ESG 快速諮詢</div></div>
+                            <span class="text-[10px] text-morandi-brown">優先執行</span>
+                        </div>
+                        <div class="bg-paper p-4 rounded-xl border border-warmgray flex flex-col justify-between">
+                            <div><span class="text-xs font-bold text-morandi-yellow">高價值 × 高投入 (核心戰略)</span><div class="text-sm font-medium mt-1 text-morandi-dark">海委會印太海廢、115StEP計劃、海保署漁具EPR</div></div>
+                            <span class="text-[10px] text-morandi-brown">重點親自投入</span>
+                        </div>
+                        <div class="bg-paper p-4 rounded-xl border border-warmgray flex flex-col justify-between">
+                            <div><span class="text-xs font-bold text-rose-500">低價值 × 高投入 (優先改善)</span><div class="text-sm font-medium mt-1 text-morandi-dark">重複性文件排版與格式整理</div></div>
+                            <span class="text-[10px] text-morandi-brown">尋求授權或 AI</span>
+                        </div>
+                        <div class="bg-paper p-4 rounded-xl border border-warmgray flex flex-col justify-between">
+                            <div><span class="text-xs font-bold text-morandi-brown">低價值 × 低投入 (可忽略)</span><div class="text-sm font-medium mt-1 text-morandi-dark">非核心社交郵件</div></div>
+                            <span class="text-[10px] text-morandi-brown">精簡過濾</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200"><span class="text-xs font-bold text-emerald-700 block mb-1">📈 增加 Increase</span><p class="text-xs text-emerald-900">自動化與國際合作交流</p></div>
+                    <div class="bg-sky-50 p-4 rounded-xl border border-sky-200"><span class="text-xs font-bold text-sky-700 block mb-1">🛡️ 維持 Maintain</span><p class="text-xs text-sky-900">海委會與海保署核心專案進度</p></div>
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200"><span class="text-xs font-bold text-amber-700 block mb-1">✂️ 減少 Reduce</span><p class="text-xs text-amber-900">非必要行政繁文縟節</p></div>
+                    <div class="bg-rose-50 p-4 rounded-xl border border-rose-200"><span class="text-xs font-bold text-rose-700 block mb-1">🛑 停止 Stop</span><p class="text-xs text-rose-900">低回報雜務</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: PROJECTS PORTFOLIO -->
+        <div id="tab-projects" class="tab-content hidden space-y-6">
+            <div class="bg-paper rounded-2xl p-6 card-shadow border border-warmgray">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-morandi-dark">專案總覽 Portfolio</h2>
+                        <p class="text-xs text-morandi-brown mt-1">貓咪妹妹合作案分類總覽（支援隨時新增與管理）</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <input type="text" id="project-search" oninput="renderProjects()" placeholder="搜尋專案..." class="bg-cream border border-warmgray rounded-xl px-3 py-2 text-sm text-morandi-dark">
+                        <button onclick="openProjectModal()" class="bg-morandi-green text-cream px-3 py-2 rounded-xl text-sm font-medium shadow-sm">+ 新增專案</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="projects-container"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-paper rounded-2xl max-w-lg w-full p-6 card-shadow border border-warmgray space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg text-morandi-dark">新增工作事項</h3>
+                <button onclick="closeTaskModal()" class="text-morandi-brown hover:text-morandi-dark">&times;</button>
+            </div>
+            <form id="task-form" onsubmit="handleTaskSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-morandi-brown block mb-1">工作事項名稱 *</label>
+                    <input type="text" id="t-title" required class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark" placeholder="例如：整理 115海委會印太海廢專案資料">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-morandi-brown block mb-1">日期 *</label>
+                        <input type="date" id="t-date" required class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-morandi-brown block mb-1">花費時間 (小時) *</label>
+                        <input type="number" step="0.5" id="t-duration" value="1.0" required class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-morandi-brown block mb-1">所屬專案 *</label>
+                        <select id="t-project" class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark">
+                            <!-- Dynamically populated from projects -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-morandi-brown block mb-1">工作類型 *</label>
+                        <select id="t-type" class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark">
+                            <option value="advance">A. 真正推進 (實質往前)</option>
+                            <option value="maintain">B. 必要維運 (回信/行政)</option>
+                            <option value="delegate">C. 可授權 (可交辦他人)</option>
+                            <option value="ai">D. AI / 自動化 (可工具處理)</option>
+                            <option value="waste">E. 不必要 / 低價值</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-morandi-brown block mb-1">備註 / 下一步</label>
+                    <input type="text" id="t-notes" class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark" placeholder="下一步行動...">
+                </div>
+                <div class="flex justify-end space-x-2 pt-2">
+                    <button type="button" onclick="closeTaskModal()" class="px-4 py-2 rounded-xl text-sm bg-warmgray text-morandi-dark">取消</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-sm bg-morandi-green text-cream font-medium">儲存工作</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-paper rounded-2xl max-w-lg w-full p-6 card-shadow border border-warmgray space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg text-morandi-dark">新增專案</h3>
+                <button onclick="closeProjectModal()" class="text-morandi-brown hover:text-morandi-dark">&times;</button>
+            </div>
+            <form id="project-form" onsubmit="handleProjectSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-morandi-brown block mb-1">專案名稱 *</label>
+                    <input type="text" id="p-name" required class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark" placeholder="例如：新爭取之海洋專案">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-morandi-brown block mb-1">主責單位 / 分類 *</label>
+                        <select id="p-category" class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark">
+                            <option value="海委會">海委會</option>
+                            <option value="海保署">海保署</option>
+                            <option value="民營">民營</option>
+                            <option value="國外／國際">國外／國際</option>
+                            <option value="內部行政">內部行政</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-morandi-brown block mb-1">本週狀態 *</label>
+                        <select id="p-status" class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark">
+                            <option value="green">綠色 (有實質進展)</option>
+                            <option value="yellow">黃色 (卡住/等待中)</option>
+                            <option value="red">紅色 (長期阻塞)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-morandi-brown block mb-1">性質與 Milestone 備註</label>
+                    <input type="text" id="p-milestone" class="w-full bg-cream border border-warmgray rounded-xl p-2.5 text-sm text-morandi-dark" placeholder="例如：性質：國內 | Milestone: 階段報告審查">
+                </div>
+                <div class="flex justify-end space-x-2 pt-2">
+                    <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-xl text-sm bg-warmgray text-morandi-dark">取消</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-sm bg-morandi-green text-cream font-medium">儲存專案</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Logic -->
+    <script>
+        lucide.createIcons();
+
+        // Initial Real Projects from Illustration
+        let projects = JSON.parse(localStorage.getItem('cat_projects')) || [
+            { id: 'p1', name: '115海委會印太海洋廢棄物…', category: '海委會', status: 'green', milestone: '主責:海洋委員會 | 性質:國際合作' },
+            { id: 'p2', name: '115海廢ESG', category: '海保署', status: 'green', milestone: '主責:海洋保育署 | 性質:國內' },
+            { id: 'p3', name: '海保署_第二類漁港海洋廢…', category: '海保署', status: 'yellow', milestone: '主責:海洋保育署 | 性質:國內' },
+            { id: 'p4', name: '華南ESG輔導案', category: '民營', status: 'green', milestone: '主責:民營企業(華南銀行) | 性質:國內' },
+            { id: 'p5', name: '115StEP計劃', category: '國外／國際', status: 'green', milestone: '主責:國際組織/國際合作 | 性質:國外' },
+            { id: 'p6', name: 'UNEP印度環境設計與環保…', category: '國外／國際', status: 'green', milestone: '主責:國際組織/國際合作 | 性質:國外' }
+        ];
+
+        let tasks = JSON.parse(localStorage.getItem('cat_tasks')) || [
+            { id: '1', title: '撰寫海委會印太海廢專案諮詢會議紀錄', date: new Date().toISOString().split('T')[0], project: '115海委會印太海洋廢棄物…', type: 'advance', duration: 2.5, completed: true, notes: '發送給與會長官審閱' },
+            { id: '2', title: '回覆華南 ESG 輔導案相關數據確認信件', date: new Date().toISOString().split('T')[0], project: '華南ESG輔導案', type: 'maintain', duration: 1.0, completed: true, notes: '已確認回報格式' }
+        ];
+
+        let reflections = JSON.parse(localStorage.getItem('cat_reflections')) || {};
+
+        document.getElementById('daily-date-picker').value = new Date().toISOString().split('T')[0];
+        document.getElementById('t-date').value = new Date().toISOString().split('T')[0];
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if(btn.dataset.tab === tabId) {
+                    btn.className = 'tab-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors bg-morandi-brown text-cream';
+                } else {
+                    btn.className = 'tab-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors text-morandi-dark hover:bg-warmgray';
+                }
+            });
+
+            document.querySelectorAll('.tab-btn-m').forEach(btn => {
+                if(btn.dataset.tab === tabId) {
+                    btn.className = 'tab-btn-m px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-morandi-brown text-cream';
+                } else {
+                    btn.className = 'tab-btn-m px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-morandi-dark bg-warmgray/50';
+                }
+            });
+
+            if(tabId === 'home') renderHome();
+            if(tabId === 'daily') renderDaily();
+            if(tabId === 'weekly') renderWeekly();
+            if(tabId === 'projects') renderProjects();
+        }
+
+        function saveData() {
+            localStorage.setItem('cat_tasks', JSON.stringify(tasks));
+            localStorage.setItem('cat_projects', JSON.stringify(projects));
+            localStorage.setItem('cat_reflections', JSON.stringify(reflections));
+            updateProjectSelect();
+            renderHome();
+        }
+
+        function updateProjectSelect() {
+            const select = document.getElementById('t-project');
+            if(select) {
+                select.innerHTML = projects.map(p => `<option value="${p.name}">[${p.category}] ${p.name}</option>`).join('');
+            }
+        }
+
+        function renderHome() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const todayTasks = tasks.filter(t => t.date === todayStr);
+            const completedCount = todayTasks.filter(t => t.completed).length;
+            const advanceCount = todayTasks.filter(t => t.type === 'advance').length;
+            const maintainCount = todayTasks.filter(t => t.type === 'maintain').length;
+            const delegateCount = todayTasks.filter(t => t.type === 'delegate' || t.type === 'ai').length;
+
+            const totalDuration = todayTasks.reduce((acc, t) => acc + (parseFloat(t.duration) || 0), 0);
+            const advanceDuration = todayTasks.filter(t => t.type === 'advance').reduce((acc, t) => acc + (parseFloat(t.duration) || 0), 0);
+            const highValueRatio = totalDuration > 0 ? Math.round((advanceDuration / totalDuration) * 100) : 0;
+
+            document.getElementById('stat-completed').innerText = `${completedCount} / ${todayTasks.length}`;
+            document.getElementById('stat-advance').innerText = advanceCount;
+            document.getElementById('stat-maintain').innerText = maintainCount;
+            document.getElementById('stat-delegate').innerText = delegateCount;
+            document.getElementById('home-high-value-ratio').innerText = `${highValueRatio}%`;
+
+            const oneThing = todayTasks.find(t => t.type === 'advance') || todayTasks[0];
+            document.getElementById('one-thing-display').innerHTML = oneThing ? 
+                `<div class="flex items-center justify-between"><span>✨ ${oneThing.title}</span><span class="text-xs bg-morandi-green/20 text-morandi-green px-2 py-1 rounded">${oneThing.project}</span></div>` : 
+                '今天尚無設定核心任務，點擊新增工作開始規劃！';
+
+            const container = document.getElementById('home-task-list');
+            container.innerHTML = todayTasks.length === 0 ? '<p class="text-sm text-morandi-brown">今日尚無紀錄，點擊右上角新增工作。</p>' :
+                todayTasks.map(t => `
+                    <div class="flex items-center justify-between p-3 bg-cream rounded-xl border border-warmgray">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="w-4 h-4 accent-morandi-green">
+                            <span class="text-sm ${t.completed ? 'line-through text-morandi-brown' : 'text-morandi-dark'}">${t.title}</span>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded bg-warmgray text-morandi-brown">${getTypeLabel(t.type)}</span>
+                    </div>
+                `).join('');
+            lucide.createIcons();
+        }
+
+        function renderDaily() {
+            const selectedDate = document.getElementById('daily-date-picker').value;
+            const dayTasks = tasks.filter(t => t.date === selectedDate);
+
+            const totalTime = dayTasks.reduce((acc, t) => acc + (parseFloat(t.duration) || 0), 0);
+            document.getElementById('d-total-time').innerText = `${totalTime} 小時`;
+            document.getElementById('d-count-advance').innerText = dayTasks.filter(t => t.type === 'advance').length;
+            document.getElementById('d-count-maintain').innerText = dayTasks.filter(t => t.type === 'maintain').length;
+            document.getElementById('d-count-delegate').innerText = dayTasks.filter(t => t.type === 'delegate').length;
+            document.getElementById('d-count-ai').innerText = dayTasks.filter(t => t.type === 'ai').length;
+            document.getElementById('d-count-waste').innerText = dayTasks.filter(t => t.type === 'waste').length;
+
+            const container = document.getElementById('daily-task-container');
+            container.innerHTML = dayTasks.length === 0 ? '<p class="text-sm text-morandi-brown text-center py-4">這一天沒有記錄工作，點擊上方按鈕新增。</p>' :
+                dayTasks.map(t => `
+                    <div class="flex items-center justify-between p-4 bg-cream rounded-xl border border-warmgray">
+                        <div class="flex items-center space-x-3 flex-1">
+                            <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="w-5 h-5 accent-morandi-green">
+                            <div>
+                                <div class="text-sm font-medium ${t.completed ? 'line-through text-morandi-brown' : 'text-morandi-dark'}">${t.title}</div>
+                                <div class="text-xs text-morandi-brown mt-0.5">專案：${t.project} | 花費：${t.duration}hr | 備註：${t.notes || '無'}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-paper border border-warmgray font-medium">${getTypeLabel(t.type)}</span>
+                            <button onclick="deleteTask('${t.id}')" class="text-morandi-brown hover:text-rose-500 p-1">&times;</button>
+                        </div>
+                    </div>
+                `).join('');
+
+            if(reflections[selectedDate]) {
+                document.getElementById('ref-q1').value = reflections[selectedDate].q1 || '';
+                document.getElementById('ref-q2').value = reflections[selectedDate].q2 || '';
+                document.getElementById('ref-q3').value = reflections[selectedDate].q3 || '';
+                document.getElementById('ref-q4').value = reflections[selectedDate].q4 || '';
+                document.getElementById('ref-q5').value = reflections[selectedDate].q5 || '';
+            } else {
+                document.getElementById('ref-q1').value = '';
+                document.getElementById('ref-q2').value = '';
+                document.getElementById('ref-q3').value = '';
+                document.getElementById('ref-q4').value = '';
+                document.getElementById('ref-q5').value = '';
+            }
+        }
+
+        function getTypeLabel(type) {
+            switch(type) {
+                case 'advance': return '🚀 真正推進';
+                case 'maintain': return '⚙️ 必要維運';
+                case 'delegate': return '👥 可授權';
+                case 'ai': return '🤖 AI/自動化';
+                case 'waste': return '⚠️ 不必要';
+                default: return type;
+            }
+        }
+
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if(task) {
+                task.completed = !task.completed;
+                saveData();
+                renderDaily();
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            saveData();
+            renderDaily();
+        }
+
+        function renderWeekly() {
+            const healthContainer = document.getElementById('weekly-projects-health');
+            healthContainer.innerHTML = projects.map(p => {
+                const badgeColor = p.status === 'green' ? 'bg-emerald-100 text-emerald-800 border-emerald-300' :
+                                   p.status === 'yellow' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300';
+                const statusText = p.status === 'green' ? '🟢 綠燈：進展順利' : p.status === 'yellow' ? '🟡 黃燈：等待或卡住' : '紅色：阻塞需要決策';
+                return `
+                    <div class="bg-cream p-4 rounded-xl border border-warmgray flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="text-xs px-2 py-0.5 rounded border ${badgeColor} font-medium">${statusText}</span>
+                            <span class="text-xs text-morandi-brown ml-2">[${p.category}]</span>
+                            <h4 class="font-bold text-morandi-dark mt-2">${p.name}</h4>
+                            <p class="text-xs text-morandi-brown mt-1">${p.milestone || ''}</p>
+                        </div>
+                        <div class="flex justify-end">
+                            <button onclick="cycleProjectStatus('${p.id}')" class="text-xs text-morandi-brown hover:underline">切換狀態燈號</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const totalDur = tasks.reduce((a, b) => a + (parseFloat(b.duration) || 0), 0) || 1;
+            const advDur = tasks.filter(t => t.type === 'advance').reduce((a, b) => a + (parseFloat(b.duration) || 0), 0);
+            const mainDur = tasks.filter(t => t.type === 'maintain').reduce((a, b) => a + (parseFloat(b.duration) || 0), 0);
+            const delDur = tasks.filter(t => t.type === 'delegate' || t.type === 'ai').reduce((a, b) => a + (parseFloat(b.duration) || 0), 0);
+
+            document.getElementById('weekly-time-breakdown').innerHTML = `
+                <div class="bg-paper p-3 rounded-xl border border-warmgray"><span class="text-xs text-morandi-brown">真正推進</span><div class="text-xl font-bold text-morandi-green mt-1">${Math.round((advDur/totalDur)*100)}%</div></div>
+                <div class="bg-paper p-3 rounded-xl border border-warmgray"><span class="text-xs text-morandi-brown">必要維運</span><div class="text-xl font-bold text-morandi-blue mt-1">${Math.round((mainDur/totalDur)*100)}%</div></div>
+                <div class="bg-paper p-3 rounded-xl border border-warmgray"><span class="text-xs text-morandi-brown">可授權/AI</span><div class="text-xl font-bold text-morandi-yellow mt-1">${Math.round((delDur/totalDur)*100)}%</div></div>
+                <div class="bg-paper p-3 rounded-xl border border-warmgray"><span class="text-xs text-morandi-brown">總計時數</span><div class="text-xl font-bold text-morandi-dark mt-1">${totalDur}hr</div></div>
+            `;
+
+            document.getElementById('weekly-ai-insights').innerHTML = `
+                <li>✨ <strong>本週最值得保留：</strong> 海委會印太海廢與海保署漁具 EPR 等核心標案推進。</li>
+                <li>🐾 <strong>本週最應該減少：</strong> 過多的例行性行政郵件回覆與零散對話。</li>
+                <li>🤖 <strong>本週最適合授權：</strong> 重複性文件格式整理與資料歸檔。</li>
+            `;
+        }
+
+        function cycleProjectStatus(id) {
+            const p = projects.find(item => item.id === id);
+            if(p) {
+                p.status = p.status === 'green' ? 'yellow' : p.status === 'yellow' ? 'red' : 'green';
+                saveData();
+                renderWeekly();
+            }
+        }
+
+        function renderProjects() {
+            const query = document.getElementById('project-search').value.toLowerCase();
+            const filtered = projects.filter(p => p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+
+            const container = document.getElementById('projects-container');
+            container.innerHTML = filtered.map(p => `
+                <div class="bg-cream p-4 rounded-xl border border-warmgray flex flex-col justify-between space-y-3">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs bg-paper px-2.5 py-1 rounded-md text-morandi-brown border border-warmgray">${p.category}</span>
+                            <span class="text-xs px-2 py-0.5 rounded font-bold ${p.status === 'green' ? 'text-emerald-700 bg-emerald-100' : p.status === 'yellow' ? 'text-amber-700 bg-amber-100' : 'text-rose-700 bg-rose-100'}">${p.status.toUpperCase()}</span>
+                        </div>
+                        <h4 class="font-bold text-morandi-dark text-base mt-2">${p.name}</h4>
+                        <p class="text-xs text-morandi-brown mt-1">📌 ${p.milestone || '尚無紀錄'}</p>
+                    </div>
+                    <div class="flex justify-end space-x-2">
+                        <button onclick="deleteProject('${p.id}')" class="text-xs text-rose-500 hover:underline">刪除專案</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteProject(id) {
+            if(confirm('確定要刪除這個專案嗎？')) {
+                projects = projects.filter(p => p.id !== id);
+                saveData();
+                renderProjects();
+            }
+        }
+
+        function openTaskModal() {
+            updateProjectSelect();
+            document.getElementById('task-modal').classList.remove('hidden');
+        }
+        function closeTaskModal() {
+            document.getElementById('task-modal').classList.add('hidden');
+        }
+        function openProjectModal() {
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        function handleTaskSubmit(e) {
+            e.preventDefault();
+            const newTask = {
+                id: 'task_' + Date.now(),
+                title: document.getElementById('t-title').value,
+                date: document.getElementById('t-date').value,
+                project: document.getElementById('t-project').value,
+                type: document.getElementById('t-type').value,
+                duration: parseFloat(document.getElementById('t-duration').value) || 1.0,
+                completed: false,
+                notes: document.getElementById('t-notes').value
+            };
+            tasks.push(newTask);
+            saveData();
+            closeTaskModal();
+            document.getElementById('task-form').reset();
+            document.getElementById('t-date').value = new Date().toISOString().split('T')[0];
+            renderHome();
+            renderDaily();
+        }
+
+        function handleProjectSubmit(e) {
+            e.preventDefault();
+            const newProj = {
+                id: 'p_' + Date.now(),
+                name: document.getElementById('p-name').value,
+                category: document.getElementById('p-category').value,
+                status: document.getElementById('p-status').value,
+                milestone: document.getElementById('p-milestone').value
+            };
+            projects.push(newProj);
+            saveData();
+            closeProjectModal();
+            document.getElementById('project-form').reset();
+            renderProjects();
+        }
+
+        function saveDailyReflection() {
+            const date = document.getElementById('daily-date-picker').value;
+            reflections[date] = {
+                q1: document.getElementById('ref-q1').value,
+                q2: document.getElementById('ref-q2').value,
+                q3: document.getElementById('ref-q3').value,
+                q4: document.getElementById('ref-q4').value,
+                q5: document.getElementById('ref-q5').value
+            };
+            saveData();
+            alert('🐾 貓咪妹妹：今日反思已順利儲存！海洋永續，繼續加油！');
+        }
+
+        updateProjectSelect();
+        renderHome();
+    </script>
+</body>
+</html>
